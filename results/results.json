@@ -1,0 +1,498 @@
+{
+ "quick": false,
+ "keyrate": {
+  "distances_km": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100
+  ],
+  "sim_rate": [
+   [
+    0.009893942619364743,
+    0.0001177279638440211
+   ],
+   [
+    0.005864270069207748,
+    0.00010511714750812987
+   ],
+   [
+    0.0037649826600680003,
+    7.754785737829864e-05
+   ],
+   [
+    0.0024767412938706567,
+    5.399793447489014e-05
+   ],
+   [
+    0.0015320379463675648,
+    5.2701907007737683e-05
+   ],
+   [
+    0.0008310173532617581,
+    4.763999364864701e-05
+   ],
+   [
+    0.0005775098428860959,
+    2.1127060334110456e-05
+   ],
+   [
+    0.0003250737778618879,
+    3.8632062117124655e-05
+   ],
+   [
+    0.00020719682055726616,
+    2.3719786875911026e-05
+   ],
+   [
+    0.00010316299388799287,
+    1.9872744620405044e-05
+   ],
+   [
+    6.928455116199443e-05,
+    1.7837420164571123e-05
+   ]
+  ],
+  "asym_at_50km": 0.0009207100801348316,
+  "finite_1e9_at_50km": 0.000582325,
+  "max_distance_asym_km": 122.5
+ },
+ "radical_pair": {
+  "phi_zero_field": 0.46905068414084994,
+  "phi_high_field": 0.582832478711979,
+  "B_star_uT": 25.06265664160401,
+  "phi_star": 0.49843184652009953,
+  "hmin_per_pair": 0.9954823461796157,
+  "raw_tests": {
+   "n": 1000000,
+   "bias": 0.497841,
+   "p_frequency": 1.574494304948171e-05,
+   "p_runs": 0.0,
+   "p_serial": 3.727690405288005e-08
+  },
+  "extracted_tests": {
+   "n": 895934,
+   "bias": 0.5007176867938933,
+   "p_frequency": 0.1742621187026015,
+   "p_runs": 0.5974444091900928,
+   "p_serial": 0.2649963595004414
+  },
+  "a_A_MHz": 1.0,
+  "a_B_MHz": 0.5,
+  "k_per_s": 1000000.0
+ },
+ "immune": {
+  "n_calibration": 300,
+  "n_test": 100,
+  "blocks_per_point": 30,
+  "pulses_per_block": 2000000,
+  "false_positive": {
+   "static QBER (11 %)": 0.0,
+   "Mahalanobis": 0.0,
+   "immune (primary)": 0.0,
+   "immune (full-coverage limit)": 0.01
+  },
+  "self_radius": 3.967747463905062,
+  "n_detectors": 3000,
+  "coverage_shell_1.5": 0.05303867403314917,
+  "coverage_shell_2": 0.49523809523809526,
+  "coverage_shell_3": 0.999,
+  "sweeps": {
+   "intercept–resend fraction (stealthy)": {
+    "static QBER (11 %)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Mahalanobis": [
+     0.0,
+     0.13333333333333333,
+     0.7666666666666667,
+     0.9666666666666667,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "immune (primary)": [
+     0.0,
+     0.0,
+     0.5333333333333333,
+     0.8,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "immune (secondary)": [
+     0.0,
+     0.0,
+     0.55,
+     0.95,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "immune (full-coverage limit)": [
+     0.1,
+     0.5,
+     0.9,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.02,
+     0.05,
+     0.08,
+     0.1,
+     0.15,
+     0.2,
+     0.3
+    ]
+   },
+   "detector-efficiency mismatch": {
+    "static QBER (11 %)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Mahalanobis": [
+     0.0,
+     0.0,
+     0.0,
+     0.16666666666666666,
+     0.7333333333333333,
+     1.0,
+     1.0
+    ],
+    "immune (primary)": [
+     0.0,
+     0.0,
+     0.0,
+     0.3,
+     0.6333333333333333,
+     1.0,
+     1.0
+    ],
+    "immune (secondary)": [
+     0.0,
+     0.0,
+     0.0,
+     0.15,
+     0.65,
+     1.0,
+     1.0
+    ],
+    "immune (full-coverage limit)": [
+     0.03333333333333333,
+     0.06666666666666667,
+     0.23333333333333334,
+     0.7333333333333333,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ]
+   }
+  },
+  "pns": {
+   "static QBER (11 %)": 0.0,
+   "Mahalanobis": 1.0,
+   "immune (primary)": 1.0
+  },
+  "qber_under_attack": {
+   "IR_0.05": 0.02966589861751152,
+   "IR_0.1": 0.042196531791907514,
+   "IR_0.2": 0.06533575317604355,
+   "IR_0.3": 0.08204334365325078,
+   "EM_0.15": {
+    "qber": 0.017533432392273403,
+    "bit_balance": 0.4861812778603269
+   },
+   "EM_0.3": {
+    "qber": 0.014892268694550063,
+    "bit_balance": 0.46387832699619774
+   },
+   "EM_0.5": {
+    "qber": 0.014866204162537165,
+    "bit_balance": 0.4370664023785927
+   }
+  }
+ },
+ "timeline": {
+  "attack_onset_block": 40,
+  "first_alarm_block": 40,
+  "alarms_after_onset": 30,
+  "false_alarms_before": 0,
+  "mean_qber_under_attack": 0.03727565581276157
+ },
+ "bimodal_self": {
+  "false_positive": {
+   "Mahalanobis": 0.0,
+   "immune": 0.0
+  },
+  "detection": {
+   "50 km, IR 10 %": {
+    "Mahalanobis": 1.0,
+    "immune": 0.7666666666666667
+   },
+   "50 km, IR 20 %": {
+    "Mahalanobis": 1.0,
+    "immune": 1.0
+   },
+   "50 km, EM 30 %": {
+    "Mahalanobis": 0.16666666666666666,
+    "immune": 0.0
+   },
+   "46 km, IR 10 %": {
+    "Mahalanobis": 1.0,
+    "immune": 0.6666666666666666
+   }
+  }
+ },
+ "dna": {
+  "key_bits": 32768,
+  "oligos": 160,
+  "oligo_nt": 180,
+  "total_nt": 28800,
+  "bits_per_nt_net": 1.1377777777777778,
+  "max_homopolymer": 3,
+  "gc_min": 0.4111111111111111,
+  "gc_max": 0.5888888888888889,
+  "substitution_rates": [
+   0.0,
+   0.005,
+   0.01,
+   0.015,
+   0.02,
+   0.03,
+   0.04,
+   0.05
+  ],
+  "success": {
+   "copies=1,drop=0.05": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.75,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copies=3,drop=0.1": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "copies=5,drop=0.2": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.05,
+    0.0
+   ],
+   "copies=10,drop=0.3": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0
+   ]
+  }
+ },
+ "sessions": {
+  "20 km, no Eve": {
+   "blocks": 50,
+   "n_sifted": 689595,
+   "qber": 0.015463406818115102,
+   "gains": {
+    "Q_mu": 0.019712219179498967,
+    "Q_nu": 0.003988680144415467,
+    "Q_vac": 2.0399647394988186e-05
+   },
+   "decoy": {
+    "Y1_L": 0.037042146316892524,
+    "e1_U": 0.027663270537908853,
+    "Q1_L": 0.011233598721378359
+   },
+   "anomalies": 0,
+   "aborted": false,
+   "leak_ec": 91888,
+   "residual_errors": 0,
+   "final_key_bits": 229247,
+   "key_rate_per_pulse": 0.00229247,
+   "entropy_source": {
+    "B_star_uT": 25.06265664160401,
+    "phi_s": 0.49843184652009953,
+    "hmin_per_pair": 0.9954823461796157,
+    "raw_bits": 4096,
+    "extracted_bits": 3669
+   },
+   "vault": {
+    "oligos": 1056,
+    "oligo_nt": 180,
+    "max_homopolymer": 3,
+    "recovered_ok": true,
+    "oligos_received": 3009,
+    "inner_failures": 22,
+    "rows_recovered": 1056,
+    "outer_failures": 0
+   },
+   "message_ok": true,
+   "seconds": 32.13829469680786
+  },
+  "50 km, no Eve": {
+   "blocks": 50,
+   "n_sifted": 175975,
+   "qber": 0.016967129969160225,
+   "gains": {
+    "Q_mu": 0.005016549394851192,
+    "Q_nu": 0.0010222422844378522,
+    "Q_vac": 1.9610923692429927e-05
+   },
+   "decoy": {
+    "Y1_L": 0.00888829845632361,
+    "e1_U": 0.04882506223301391,
+    "Q1_L": 0.00269551276321837
+   },
+   "anomalies": 0,
+   "aborted": false,
+   "leak_ec": 26761,
+   "residual_errors": 0,
+   "final_key_bits": 41070,
+   "key_rate_per_pulse": 0.0004107,
+   "entropy_source": {
+    "B_star_uT": 25.06265664160401,
+    "phi_s": 0.49843184652009953,
+    "hmin_per_pair": 0.9954823461796157,
+    "raw_bits": 4096,
+    "extracted_bits": 3669
+   },
+   "vault": {
+    "oligos": 193,
+    "oligo_nt": 180,
+    "max_homopolymer": 3,
+    "recovered_ok": true,
+    "oligos_received": 552,
+    "inner_failures": 2,
+    "rows_recovered": 193,
+    "outer_failures": 0
+   },
+   "message_ok": true,
+   "seconds": 7.0794219970703125
+  },
+  "50 km, IR 20 % stealthy": {
+   "blocks": 0,
+   "n_sifted": 0,
+   "qber": NaN,
+   "gains": {},
+   "decoy": {},
+   "anomalies": 1,
+   "aborted": true,
+   "leak_ec": 0,
+   "residual_errors": 0,
+   "final_key_bits": 0,
+   "key_rate_per_pulse": 0.0,
+   "entropy_source": {
+    "B_star_uT": 25.06265664160401,
+    "phi_s": 0.49843184652009953,
+    "hmin_per_pair": 0.9954823461796157,
+    "raw_bits": 4096,
+    "extracted_bits": 3669
+   },
+   "vault": {},
+   "message_ok": null,
+   "seconds": 0.1737060546875
+  },
+  "50 km, stealthy PNS": {
+   "blocks": 0,
+   "n_sifted": 0,
+   "qber": NaN,
+   "gains": {},
+   "decoy": {},
+   "anomalies": 1,
+   "aborted": true,
+   "leak_ec": 0,
+   "residual_errors": 0,
+   "final_key_bits": 0,
+   "key_rate_per_pulse": 0.0,
+   "entropy_source": {
+    "B_star_uT": 25.06265664160401,
+    "phi_s": 0.49843184652009953,
+    "hmin_per_pair": 0.9954823461796157,
+    "raw_bits": 4096,
+    "extracted_bits": 3669
+   },
+   "vault": {},
+   "message_ok": null,
+   "seconds": 0.15927600860595703
+  },
+  "50 km, EM 30 %": {
+   "blocks": 2,
+   "n_sifted": 6474,
+   "qber": 0.01668362282878412,
+   "gains": {
+    "Q_mu": 0.004638386856003766,
+    "Q_nu": 0.0009433946422493559,
+    "Q_vac": 1.750947746980179e-05
+   },
+   "decoy": {
+    "Y1_L": 0.003978127554374367,
+    "e1_U": 0.398838974546876,
+    "Q1_L": 0.001206428164987845
+   },
+   "anomalies": 2,
+   "aborted": true,
+   "leak_ec": 3161,
+   "residual_errors": 0,
+   "final_key_bits": 0,
+   "key_rate_per_pulse": 0.0,
+   "entropy_source": {
+    "B_star_uT": 25.06265664160401,
+    "phi_s": 0.49843184652009953,
+    "hmin_per_pair": 0.9954823461796157,
+    "raw_bits": 4096,
+    "extracted_bits": 3669
+   },
+   "vault": {},
+   "message_ok": null,
+   "seconds": 0.6338798999786377
+  }
+ },
+ "seconds_total": 377.20956206321716
+}
