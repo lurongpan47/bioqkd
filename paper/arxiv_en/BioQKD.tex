@@ -1,0 +1,1164 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+\else
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+\fi
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{float}
+\floatplacement{figure}{H}
+\floatplacement{table}{H}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={BioQKD: Biologically Inspired Quantum Key Distribution --- Radical-Pair Entropy{,} Immune Monitoring and DNA Key Vaults for Decoy-State BB84},
+  pdfauthor={Lurong Pan},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{BioQKD: Biologically Inspired Quantum Key Distribution ---
+Radical-Pair Entropy, Immune Monitoring and DNA Key Vaults for
+Decoy-State BB84}
+\author{Lurong Pan}
+\date{5 December 2026 · draft v0.1 (preprint, not peer-reviewed)}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Practical quantum key distribution (QKD) fails in three places that the
+security proof does not cover: the randomness that drives the protocol,
+the physical assumptions the proof silently makes about the devices, and
+the lifetime of the key after it leaves the quantum channel. Living
+systems solved analogous problems long ago. We present \textbf{BioQKD},
+a framework that wraps a standard decoy-state BB84 link in three
+biologically derived layers. (i) \emph{Entropy}: a radical-pair spin
+system of the kind believed to underlie avian magnetoreception is used
+as a tunable quantum coin; integrating the exact spin dynamics of a
+two-electron/two-nucleus pair we find an operating field
+\(B^\star \approx 25\,\mu\)T --- the geomagnetic scale --- at which the
+singlet yield is \(\Phi_S = 0.498\), i.e.~0.995 bits of min-entropy per
+pair, and show that a Toeplitz extractor turns the (statistically
+biased) raw stream into one that passes frequency, runs and serial tests
+at \(10^6\) bits. (ii) \emph{Protection}: an artificial-immune-system
+monitor (innate sentinel + negative-selection detectors in a
+covariance-whitened 12-dimensional telemetry space + clonal-selection
+memory + two-signal abort rule) is calibrated only on trusted-link
+\emph{self} data. In per-pulse simulation at 50 km it reaches 0 \% false
+positives and detects a gain-preserving photon-number-splitting attack
+in 100 \% of blocks, a stealthy 15 \% intercept--resend attack in 100 \%
+of blocks (QBER 5.4 \%, far below the 11 \% textbook threshold, which
+detects 0 \%), and a detector-efficiency-mismatch attack that leaves the
+QBER untouched in 100 \% of blocks at 40 \% mismatch; immune memory
+raises secondary detection of a 10 \% intercept--resend attack from 80
+\% to 95 \%. We report honestly that a Mahalanobis monitor on the same
+whitened features is equally or slightly more sensitive on Gaussian self
+data; the immune layer's advantages are model-freedom, inspectable
+detectors, memory and a biologically motivated abort rule, not raw
+sensitivity. (iii) \emph{Persistence}: a DNA molecular vault with inner
+RS(45,35) / outer RS(255,223) Reed--Solomon codes and constrained
+scrambling (no homopolymer \(>3\), GC 41--59 \%) stores a 32 kbit
+one-time pad in 160 oligos of 180 nt and recovers it exactly under 3 \%
+per-base substitutions with 10 \% strand dropout at 3× redundancy. An
+end-to-end session at 20 km (\(10^8\) pulses) produces a 229 247-bit
+finite-key-secure key (Chernoff bounds,
+\(\varepsilon_{\rm cor}=10^{-15}\), \(\varepsilon_{\rm PA}=10^{-10}\)),
+survives the vault round trip and seals a message with an
+information-theoretically secure one-time pad plus Wegman--Carter MAC.
+All code, tests and figures are open (MIT / CC BY 4.0) and every number
+here is regenerated by one script from fixed seeds. We make no claim of
+a new security proof and no hardware claim; the contribution is an
+architecture, a working reference implementation, and a set of measured
+trade-offs.
+\end{abstract}
+
+\setstretch{1.12}
+\section{1. Introduction}\label{introduction}
+
+Quantum key distribution promises keys whose secrecy is guaranteed by
+physics rather than by computational assumptions (Bennett and Brassard
+1984; Scarani et al. 2009; Xu et al. 2020). Four decades after BB84 the
+\emph{proofs} are mature (Gottesman et al. 2004; Renner 2005; Tomamichel
+et al. 2012; Lim et al. 2014), the \emph{protocols} are standardised
+(decoy states (Hwang 2003; Lo et al. 2005; Ma et al. 2005)), and the
+\emph{failures} that have actually been demonstrated against deployed
+systems all live outside the proof: in the random number generator, in
+the gap between the idealised and the physical detector (Qi et al. 2007;
+Zhao et al. 2008; Lydersen et al. 2010), and in what happens to the key
+after it has been distilled.
+
+Each of these three gaps has a biological counterpart that evolution has
+been optimising for \(10^8\)--\(10^9\) years.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Entropy.} Migratory birds appear to read the geomagnetic field
+  through the quantum spin dynamics of a photo-generated radical pair in
+  cryptochrome (Schulten et al. 1978; Ritz et al. 2000; Hore and
+  Mouritsen 2016). The singlet/triplet product of a \emph{single}
+  radical pair is the outcome of a projective measurement on a
+  coherently evolving two-spin system, and the probability of that
+  outcome is a smooth, tunable function of the applied field. A radical
+  pair is therefore a quantum coin with a knob.
+\item
+  \textbf{Protection.} The adaptive immune system discriminates self
+  from non-self \emph{without a catalogue of pathogens} (negative
+  selection in the thymus (Forrest et al. 1994)), amplifies and sharpens
+  whatever has been seen once (clonal selection (Castro and Von Zuben
+  2002)), and refuses to react on a single signal (the two-signal model
+  of lymphocyte activation (Bretscher and Cohn 1970)). These are exactly
+  the properties one wants from a monitor whose job is to notice that
+  the devices have left the regime in which the security proof holds ---
+  a regime that cannot be enumerated in advance.
+\item
+  \textbf{Persistence.} DNA stores \(\sim 2\) bits per nucleotide at
+  \(\sim 10^{19}\) bits cm\(^{-3}\), survives centuries when
+  encapsulated in silica, is electromagnetically inert and, crucially,
+  is \emph{not on any network} (Church et al. 2012; Goldman et al. 2013;
+  Grass et al. 2015; Erlich and Zielinski 2017). A one-time pad that
+  must be kept for decades has no better home.
+\end{itemize}
+
+This paper does three things. First, it specifies the \textbf{BioQKD}
+architecture: a decoy-state BB84 core with a radical-pair entropy layer
+below it, an immune monitoring layer around it and a DNA vault after it
+(§3). Second, it provides a complete, tested, open reference
+implementation of every layer, including a per-pulse decoy-state
+simulator with realistic attacks, finite-key Chernoff bounds, Cascade,
+FFT-Toeplitz privacy amplification, a 16-dimensional radical-pair spin
+integrator, a real-valued negative-selection algorithm with clonal
+memory, Reed--Solomon-coded DNA encoding with synthesisability
+constraints, and an information-theoretically secure OTP +
+Wegman--Carter channel (§4). Third, it measures the trade-offs (§5): how
+stealthy an attack can be and still be caught, how much the immune
+memory buys, how far a honest Mahalanobis baseline goes, how much
+substitution and dropout the vault survives, and what a full session
+yields.
+
+We are explicit about scope (§7). The security of the final key rests
+entirely on the standard decoy-state analysis; the immune layer
+\emph{never} increases the key rate --- it can only abort earlier and
+flag assumption violations that the proof does not model. The
+radical-pair source is an exact model of the \emph{statistics} of a
+physical quantum coin, not a certified device. No hardware was built.
+What we claim is an architecture, a working implementation, and numbers
+that anyone can regenerate.
+
+\section{2. Background}\label{background}
+
+\subsection{2.1 Decoy-state BB84 with weak coherent
+pulses}\label{decoy-state-bb84-with-weak-coherent-pulses}
+
+Alice encodes random bits in two conjugate bases on phase-randomised
+weak coherent pulses of mean photon number \(\mu\) (signal), \(\nu\)
+(decoy) or \(0\) (vacuum). A multi-photon pulse leaks its state to an
+eavesdropper (photon-number splitting, PNS (Brassard et al. 2000));
+decoy states estimate how many sifted bits came from single photons
+(Hwang 2003; Lo et al. 2005; Ma et al. 2005). With channel transmittance
+\(\eta\) and dark-count yield \(Y_0\), the \(n\)-photon yield is
+\(Y_n = 1-(1-Y_0)(1-\eta)^n\), the gains are
+\(Q_x = Y_0 + 1 - e^{-\eta x}\) and the quantum bit error rates (QBER)
+\(E_x Q_x = e_0 Y_0 + e_{\rm det}(1-e^{-\eta x})\) with
+\(e_0=\tfrac12\). The GLLP key rate (Gottesman et al. 2004) with decoy
+estimates is
+
+\[R = q\left\{-Q_\mu f\,H_2(E_\mu) + Q_1^{L}\left[1-H_2(e_1^{U})\right]\right\},\]
+
+where \(Y_1^L\) and \(e_1^U\) follow from the vacuum + weak-decoy bounds
+(Ma et al. 2005, Eqs. 34--37). In the finite-key regime every observed
+count is replaced by a Chernoff-type bound before the formulas are
+applied (Zhang et al. 2017), and the key length is (Lim et al. 2014)
+
+\[\ell = n_1^{L}\left[1-H_2(e_1^{U})\right] - \text{leak}_{\rm EC} - \log_2\frac{2}{\varepsilon_{\rm cor}} - 2\log_2\frac{1}{\varepsilon_{\rm PA}}.\]
+
+\subsection{2.2 The radical-pair
+mechanism}\label{the-radical-pair-mechanism}
+
+A photo-induced electron transfer creates two radicals whose unpaired
+electrons are born in a singlet state. Hyperfine coupling to nuclear
+spins drives coherent singlet--triplet interconversion; an external
+field changes the rate and the amplitude of that interconversion through
+the Zeeman splitting of the triplet manifold (Timmel et al. 1998; Hore
+and Mouritsen 2016). Spin-selective recombination (Haberkorn 1976) then
+converts the spin state into a chemical product. The fraction of pairs
+that end as singlet product, the \emph{singlet yield} \(\Phi_S(B)\), is
+the magnetic-field-sensitive observable; magnetic field effects on
+isolated cryptochrome have been measured in vitro (Maeda et al. 2012).
+Quantum biology more broadly (Engel et al. 2007; Lambert et al. 2013)
+has made the case that coherence is used, not merely tolerated, in warm
+wet systems.
+
+\subsection{2.3 Artificial immune
+systems}\label{artificial-immune-systems}
+
+Negative selection (Forrest et al. 1994) generates random
+\emph{detectors} and deletes any that match \emph{self}; what survives
+recognises non-self by construction, without any model of what non-self
+will look like. Real-valued, variable-radius detectors (Ji and Dasgupta
+2004) make this practical in continuous feature spaces; clonal selection
+(Castro and Von Zuben 2002) clones and mutates detectors that fire and
+keeps the best as \emph{memory cells}, giving the secondary response its
+speed. It is known --- and we confirm --- that in low-dimensional
+Gaussian settings negative selection is at best comparable to
+statistical anomaly detectors (Stibor et al. 2005); its appeal is
+structural.
+
+\subsection{2.4 DNA data storage}\label{dna-data-storage}
+
+Church \emph{et al.} (Church et al. 2012) and Goldman \emph{et al.}
+(Goldman et al. 2013) established DNA as a digital medium; Grass
+\emph{et al.} (Grass et al. 2015) added inner/outer Reed--Solomon codes
+(Reed and Solomon 1960) and silica encapsulation, projecting millennia
+of stability; Erlich \& Zielinski (Erlich and Zielinski 2017) reached
+1.57 bit/nt with fountain codes; Press \emph{et al.} (Press et al. 2020)
+handle insertions/deletions. Synthesis and sequencing impose constraints
+--- no long homopolymer runs, balanced GC content --- that any encoder
+must respect.
+
+\section{3. The BioQKD architecture}\label{the-bioqkd-architecture}
+
+\begin{verbatim}
+   +----------------------------------------------------------------------+
+   |  ENTROPY  radical-pair quantum coin  (B* ≈ 25 µT, Φ_S ≈ ½)            |
+   |           raw bits -► Toeplitz extractor -► protocol randomness     |
+   +------------------------------+---------------------------------------+
+                                  v
+   +----------------------------------------------------------------------+
+   |  CORE     decoy-state BB84  (μ, ν, 0)  -►  sifted key + telemetry    |
+   |           Cascade EC -► verification -► Toeplitz PA -► key ℓ bits   |
+   +--------------+-------------------------------------------+----------+
+                  | per-block feature vector x ∈ R¹²            | key
+                  v                                            v
+   +------------------------------+        +--------------------------------+
+   | PROTECTION  immune monitor   |        | PERSISTENCE  DNA vault         |
+   |  innate sentinel (gross)     |        |  outer RS(255,223) over rows   |
+   |  adaptive detectors (NSA)    |        |  inner RS(45,35) per oligo     |
+   |  clonal memory (secondary)   |        |  constrained scrambling        |
+   |  two-signal abort            |        |  -► oligos -► … -► key         |
+   +------------------------------+        +--------------------------------+
+                                                            |
+                                                            v
+                                        OTP + Wegman–Carter MAC (ITS channel)
+\end{verbatim}
+
+The entropy layer sits \emph{below} the protocol: its extracted bits
+seed the basis, bit and intensity choices. The protection layer sits
+\emph{beside} it: it consumes only the public telemetry that any
+decoy-state implementation already computes per block and can therefore
+be retro-fitted to an existing system. The persistence layer sits
+\emph{after} privacy amplification; the key never exists in a
+network-connected device between vault write and vault read.
+
+\section{4. Methods}\label{methods}
+
+All methods are implemented in the open \texttt{bioqkd} package (Python,
+NumPy/SciPy); the numbers in §5 are produced by
+\texttt{experiments/run\_all.py} from fixed seeds.
+
+\subsection{4.1 Per-pulse channel model}\label{per-pulse-channel-model}
+
+Rather than evaluating closed-form gains we simulate every pulse:
+intensity \(\in\{\mu,\nu,0\}\) with probabilities \((0.7, 0.2, 0.1)\),
+uniform basis and bit, Poissonian photon number, binomial transmission
+through the channel (\(\eta = 10^{-0.02\,L}\,\eta_{\rm det}\),
+\(\alpha=0.2\) dB/km, \(\eta_{\rm det}=10\,\%\)), optical misalignment
+\(e_{\rm det}=1.5\,\%\), two threshold detectors with dark-count
+probability \(10^{-5}\) per gate, double clicks assigned at random
+(squashing). Default parameters: \(\mu=0.5\), \(\nu=0.1\), \(L=50\) km
+(\(\eta = 10^{-2}\)), \(f_{\rm EC}=1.16\), blocks of \(2\times10^6\)
+pulses. Simulating at pulse level allows eavesdroppers to act on the
+actual photon-number distribution.
+
+\subsection{4.2 Eavesdropper models}\label{eavesdropper-models}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Intercept--resend (IR)} on a fraction \(f\) of non-empty
+  pulses: Eve measures in a random basis and resends one photon in her
+  state. \emph{Stealthy} IR re-attenuates to Bob's nominal transmittance
+  so that gains are unchanged; the attack costs QBER \(\approx f/4\) on
+  the intercepted fraction. For \(f\le 0.3\) the QBER stays below the 11
+  \% threshold (measured: 3.0 \% at \(f=0.05\), 4.2 \% at 0.1, 6.5 \% at
+  0.2, 8.2 \% at 0.3).
+\item
+  \textbf{Photon-number splitting (PNS)}: Eve keeps one photon from
+  every multi-photon pulse, blocks single-photon pulses and forwards the
+  remainder through a lossless channel with a transmittance \(t\) solved
+  numerically so that the \emph{signal} gain \(Q_\mu\) is preserved
+  (\texttt{stealth\_pns}). Without decoys this is invisible; with decoys
+  the ratio \(Q_\nu/Q_\mu\) collapses (measured \(Q_\nu\) falls by
+  \(\approx 80\,\%\)).
+\item
+  \textbf{Detector-efficiency mismatch (EM)} (Qi et al. 2007; Zhao et
+  al. 2008): on a fraction of pulses Bob's ``1'' detector has relative
+  efficiency \(1-m\). The QBER is unchanged (1.49 \% at \(m=0.3\) versus
+  1.70 \% nominal) but the bit balance of the sifted key shifts (0.464
+  at \(m=0.3\), 0.437 at \(m=0.5\)). This attack violates an assumption
+  of the proof rather than a bound within it.
+\end{itemize}
+
+\subsection{4.3 Telemetry features}\label{telemetry-features}
+
+Every block yields a 12-vector that any decoy-state system already
+computes:
+\((Q_\mu, Q_\nu, Q_0, E_\mu, E_\nu, E_Z, E_X, \text{bit balance}, \text{Z/X click ratio}, Q_\nu/Q_\mu, Y_1^L, e_1^U)\).
+No feature is attack-specific.
+
+\subsection{4.4 Immune monitor}\label{immune-monitor}
+
+\textbf{Normalisation.} Self vectors from a trusted calibration run (300
+blocks) are ZCA-whitened with the self covariance, so that distances are
+Mahalanobis distances; without whitening, correlated features (\(Q_\mu\)
+with \(Q_\nu\), \(E_\mu\) with \(E_Z\)) distort the self cloud.
+
+\textbf{Self radius.} \(r_s\) is the 99.5-th percentile of the
+leave-one-out nearest-neighbour distance within self (measured
+\(r_s = 3.97\) whitened units for 300 blocks in 12 dimensions).
+
+\textbf{Innate layer.} Any vector whose nearest-self distance exceeds
+\(4 r_s\) is rejected immediately --- the analogue of
+pattern-recognition receptors that need no adaptive training.
+
+\textbf{Adaptive layer: negative selection with variable-radius
+detectors} (Ji and Dasgupta 2004). Candidate centres are placed from a
+random self cell along a random direction at a log-uniform distance
+\(\rho\in[1.05\,r_s,\,60\,r_s]\); a candidate whose distance \(d\) to
+the nearest self cell satisfies \(d \le r_s\) would recognise self and
+is deleted; survivors get radius \(d - r_s\). Far-placed detectors have
+large radii and act like half-spaces, which is what is needed in high
+dimension: with 3000 detectors the recognised fraction of the non-self
+shell at \(1.5\,r_s\), \(2\,r_s\) and \(3\,r_s\) is 5 \%, 50 \% and 99.9
+\% respectively. Naïve uniform placement with small spheres, the
+textbook algorithm, covered 16 \% of the box and detected almost nothing
+--- the high-dimensional failure described by Stibor \emph{et al.}
+(Stibor et al. 2005). We report alongside the detector set its
+\emph{full-coverage limit} (the rule ``nearest-self distance
+\(> r_s\)''), which is what the detector set converges to.
+
+\textbf{Clonal selection / memory.} When a detector fires on a confirmed
+antigen, it is cloned with mutation towards the antigen; the clone
+closest to the antigen that still avoids self becomes a memory detector.
+Memory cells make the \emph{secondary} response to the same attack class
+faster and more complete.
+
+\textbf{Two-signal abort.} A single adaptive alarm quarantines the block
+(it is never used as key) but does not abort; two \emph{consecutive}
+adaptive alarms, or one innate alarm, abort the session. This is the
+Bretscher--Cohn two-signal rule (Bretscher and Cohn 1970) and it
+suppresses the false-abort rate quadratically.
+
+\textbf{Baselines.} (a) The static 11 \% QBER threshold of textbook
+BB84; (b) a Mahalanobis monitor with threshold \(1.5\times\) the 99.9-th
+percentile of the calibration \(d^2\).
+
+\subsection{4.5 Radical-pair entropy
+source}\label{radical-pair-entropy-source}
+
+Two electron spins \(S_A, S_B\) with one spin-½ nucleus each (Hilbert
+dimension 16):
+
+\[H = \gamma_e B\,(S_{Az}+S_{Bz}) + a_A\,\mathbf S_A\!\cdot\!\mathbf I_A + a_B\,\mathbf S_B\!\cdot\!\mathbf I_B,\]
+
+\(a_A = 2\pi\times1\) MHz, \(a_B = 2\pi\times0.5\) MHz (typical
+flavin/tryptophan magnitudes), singlet-born with nuclei maximally mixed,
+Haberkorn recombination at \(k = 10^6\) s\(^{-1}\) from both manifolds.
+From the eigendecomposition of \(H\) the singlet probability
+\(P_S(t) = \mathrm{Tr}[P_S\rho(t)]\) and the singlet yield
+\(\Phi_S = k\int_0^\infty e^{-kt}P_S(t)\,dt = \sum_{nm}(P_S)_{mn}\rho_{nm}\,k/(k+i\omega_{nm})\)
+are evaluated exactly. The product of one pair is a
+Bernoulli(\(\Phi_S\)) event; the operating field \(B^\star\) is where
+\(\Phi_S\) crosses ½. Raw bits are emulated as Bernoulli draws with the
+computed \(\Phi_S\) and extracted with a Toeplitz hash to
+\(0.9\,H_{\min}\) of their length. Dephasing and anisotropy are omitted
+(§7).
+
+\subsection{4.6 Post-processing}\label{post-processing}
+
+\emph{Cascade} (Brassard and Salvail 1994) with four passes,
+\(k_1 = \lceil 0.73/\text{QBER}\rceil\), binary search and
+back-tracking, every disclosed parity counted; a 2000-bit public sample
+estimates the QBER and is discarded; a 256-bit hash comparison verifies
+correctness (\(\varepsilon_{\rm cor}\)) and is charged to the leak.
+\emph{Privacy amplification} uses a Toeplitz matrix (Bennett et al.
+1995; Renner 2005) evaluated as an FFT convolution (\(10^6\to10^5\) bits
+in 40 ms). The finite key length follows §2.1 with Chernoff bounds
+(failure probability \(10^{-10}\)) on all counts,
+\(\varepsilon_{\rm cor}=10^{-15}\), \(\varepsilon_{\rm PA}=10^{-10}\).
+
+\subsection{4.7 DNA vault}\label{dna-vault}
+
+Key bytes are cut into rows of 32 bytes. An \textbf{outer} RS(255,223)
+code over GF(\(2^8\)) is applied column-wise across up to 223 rows
+(tolerates 32 lost rows per pool, or more with erasures). Each row
+becomes one oligo: a 1-byte scrambler seed in clear, then (2-byte index
+‖ 32-byte row) XOR a pseudo-random mask derived from the seed, then an
+\textbf{inner} RS(45,35) code (corrects 5 byte errors per oligo). The
+seed is chosen by rejection over 256 values so that the final 180-nt
+strand (2 bits/nt, 00→A, 01→C, 10→G, 11→T) has no homopolymer longer
+than 3 and GC content in {[}0.4, 0.6{]} --- the constraints of (Grass et
+al. 2015). The channel model applies per-base substitutions and
+whole-strand dropout to each of \(c\) synthesised copies; decoding
+accepts a bag of strands in any order, takes the first inner-decodable
+copy per index, and uses missing indices as erasures for the outer code.
+
+\subsection{4.8 Encrypted channel}\label{encrypted-channel}
+
+Confidentiality by one-time pad (Shannon 1949); integrity by a
+Wegman--Carter (Wegman and Carter 1981) one-time MAC,
+\(\tau = T_{k_1}(c)\oplus k_2\) with a 128-bit Toeplitz hash (forgery
+probability \(\le 2^{-128}\)). Key cost for an \(n\)-bit message:
+\(2n + 255\) bits. Nothing in the channel is computational.
+
+\section{5. Results}\label{results}
+
+\subsection{5.1 The core reproduces decoy-state
+theory}\label{the-core-reproduces-decoy-state-theory}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Secret-key rate versus fibre length. Solid: GLLP asymptotic rate from the closed-form gains. Dashed: finite-key length per pulse with Chernoff bounds for 10\^{}8, 10\^{}9, 10\^{}\{10\} pulses. Points: per-pulse simulation, gains and QBERs pooled over 12 blocks of 2\textbackslash times10\^{}6 pulses, jackknife errors.}]{figures/fig1_keyrate_distance.png}}
+\caption{Secret-key rate versus fibre length. Solid: GLLP asymptotic
+rate from the closed-form gains. Dashed: finite-key length per pulse
+with Chernoff bounds for \(10^8\), \(10^9\), \(10^{10}\) pulses. Points:
+per-pulse simulation, gains and QBERs pooled over 12 blocks of
+\(2\times10^6\) pulses, jackknife errors.}
+\end{figure}
+
+The per-pulse simulator agrees with the Ma \emph{et al.} closed forms
+(at 50 km: \(Q_\mu\) 0.00499 vs 0.00499 theory; \(E_\mu\) 1.70 \% vs
+1.71 \%; asymptotic rate \(8.3\times10^{-4}\) simulated vs
+\(9.2\times10^{-4}\) theory, the residual coming from the decoy
+\emph{bounds} applied to noisy statistics). The asymptotic cut-off is
+122 km; the finite-key rate at 50 km is \(5.8\times10^{-4}\) bit/pulse
+at \(10^9\) pulses (Table 1).
+
+Table 1. Finite-key rate (bit/pulse) at 50 km versus block size, from
+the closed-form statistics with Chernoff bounds.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+pulses
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(2\times10^7\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(10^8\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(5\times10^8\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(2\times10^9\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(10^{10}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+asymptotic
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+sifted bits & 35 052 & 175 263 & 876 316 & \(3.5\times10^6\) &
+\(1.75\times10^7\) & --- \\
+\(e_1^U\) & 9.1 \% & 4.2 \% & 2.7 \% & 2.3 \% & 2.0 \% & 1.5 \% \\
+rate & \(8.7\times10^{-5}\) & \(4.3\times10^{-4}\) &
+\(5.6\times10^{-4}\) & \(6.0\times10^{-4}\) & \(6.3\times10^{-4}\) &
+\(9.2\times10^{-4}\) \\
+\end{longtable}
+}
+
+\subsection{5.2 A radical pair is a fair quantum coin at the geomagnetic
+field}\label{a-radical-pair-is-a-fair-quantum-coin-at-the-geomagnetic-field}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Left: singlet yield \textbackslash Phi\_S(B) of the two-nucleus radical pair (symlog field axis); the shaded band is the geomagnetic range 25--65 µT, the red point the operating field. Right: coherent singlet--triplet interconversion P\_S(t) at 0 µT, B\^{}\textbackslash star and 2 mT, with the recombination survival e\^{}\{-kt\}.}]{figures/fig2_radical_pair.png}}
+\caption{Left: singlet yield \(\Phi_S(B)\) of the two-nucleus radical
+pair (symlog field axis); the shaded band is the geomagnetic range
+25--65 µT, the red point the operating field. Right: coherent
+singlet--triplet interconversion \(P_S(t)\) at 0 µT, \(B^\star\) and 2
+mT, with the recombination survival \(e^{-kt}\).}
+\end{figure}
+
+The model shows the classic low-field effect: \(\Phi_S\) rises from
+0.469 at zero field to 0.583 at saturation (\(\ge 1\) mT), passing
+through ½ at \(B^\star = 25.1\,\mu\)T, where \(\Phi_S = 0.4984\) and the
+min-entropy is 0.995 bit per pair. That the fair-coin point lands inside
+the geomagnetic range is not a coincidence we engineered --- it follows
+from hyperfine couplings of order 1 MHz --- and it is precisely the
+sensitivity the bird is believed to exploit.
+
+Table 2. Randomness tests at \(10^6\) raw pairs (\(\Phi_S = 0.4984\))
+and after Toeplitz extraction to \(0.9\,H_{\min}\) (895 934 bits).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+& bias & \(p_{\rm frequency}\) & \(p_{\rm runs}\) &
+\(p_{\rm serial}\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+raw & 0.49784 & \(1.6\times10^{-5}\) & \(<10^{-6}\) &
+\(3.7\times10^{-8}\) \\
+extracted & 0.50072 & 0.17 & 0.60 & 0.26 \\
+\end{longtable}
+}
+
+The raw stream \emph{fails} all three tests at this sample size --- the
+0.16 \% bias of the operating point is resolvable at \(10^6\) bits ---
+and the extractor repairs it, which is the point: a physical coin need
+not be exactly fair, only quantifiably so.
+
+\subsection{5.3 The immune monitor sees what the QBER threshold
+cannot}\label{the-immune-monitor-sees-what-the-qber-threshold-cannot}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Detection rate per block (30 blocks per point, 2\textbackslash times10\^{}6 pulses each, 50 km) versus attack strength. Left: stealthy intercept--resend. Right: detector-efficiency mismatch. Grey: 11 \% QBER threshold. Orange: Mahalanobis. Blue filled: immune detectors (primary response). Red hollow: immune after exposure to the first 10 blocks (secondary response, memory cells). Blue crosses: full-coverage limit of the detector set.}]{figures/fig3_immune_sweep.png}}
+\caption{Detection rate per block (30 blocks per point, \(2\times10^6\)
+pulses each, 50 km) versus attack strength. Left: stealthy
+intercept--resend. Right: detector-efficiency mismatch. Grey: 11 \% QBER
+threshold. Orange: Mahalanobis. Blue filled: immune detectors (primary
+response). Red hollow: immune after exposure to the first 10 blocks
+(secondary response, memory cells). Blue crosses: full-coverage limit of
+the detector set.}
+\end{figure}
+
+False positives on 100 held-out self blocks: 0 \% for the immune
+monitor, 0 \% for Mahalanobis, 1 \% for the full-coverage limit.
+
+Table 3. Detection rate per block, 50 km, 30 attack blocks per cell. IR
+= stealthy intercept--resend fraction, EM = detector-efficiency
+mismatch.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+attack
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+QBER
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+static 11 \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mahalanobis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+immune primary
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+immune secondary
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+full-coverage limit
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+IR 5 \% & 3.0 \% & 0 & 0.13 & 0 & 0 & 0.50 \\
+IR 8 \% & --- & 0 & 0.77 & 0.53 & 0.55 & 0.90 \\
+IR 10 \% & 4.2 \% & 0 & 0.97 & 0.80 & \textbf{0.95} & 1.00 \\
+IR 15 \% & 5.4 \% & 0 & 1.00 & 1.00 & 1.00 & 1.00 \\
+IR 20 \% & 6.5 \% & 0 & 1.00 & 1.00 & 1.00 & 1.00 \\
+EM 20 \% & 1.7 \% & 0 & 0.17 & 0.30 & 0.15 & 0.73 \\
+EM 30 \% & 1.5 \% & 0 & 0.73 & 0.63 & 0.65 & 1.00 \\
+EM 40 \% & --- & 0 & 1.00 & 1.00 & 1.00 & 1.00 \\
+gain-preserving PNS & 1.7 \% & 0 & 1.00 & 1.00 & --- & --- \\
+\end{longtable}
+}
+
+Three observations. (1) The static threshold detects \emph{nothing} in
+this entire table: every attack was designed to keep the QBER below 11
+\%, and the EM attack keeps it at its nominal value. (2) The immune
+detector set and the Mahalanobis monitor are comparable; Mahalanobis is
+somewhat more sensitive at the margin (IR 8--10 \%) and the immune set
+is somewhat more sensitive for EM 20 \%. We do not claim a sensitivity
+advantage. (3) Immune memory is real: after seeing ten blocks of the 10
+\% IR attack, secondary detection rises from 0.80 to 0.95 with no change
+in the false-positive rate.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={A session timeline. Forty clean blocks, then 10 \% stealthy intercept--resend. Blue: immune anomaly score (nearest-self distance in units of r\_s); red crosses: adaptive detector matches; dotted lines: self boundary (1) and innate alarm (4). Orange: QBER with the 11 \% threshold. The attack raises the QBER only to 3.7 \%.}]{figures/fig4_timeline.png}}
+\caption{A session timeline. Forty clean blocks, then 10 \% stealthy
+intercept--resend. Blue: immune anomaly score (nearest-self distance in
+units of \(r_s\)); red crosses: adaptive detector matches; dotted lines:
+self boundary (1) and innate alarm (4). Orange: QBER with the 11 \%
+threshold. The attack raises the QBER only to 3.7 \%.}
+\end{figure}
+
+In the timeline experiment the first alarm fires on the very first
+attacked block (latency 0 blocks, 2 s of link time at 1 GHz), all 30
+attacked blocks are flagged and none of the 40 clean blocks are. Points
+above the self boundary without a cross show the incomplete coverage of
+the detector set near the boundary --- the monitor's limitation made
+visible rather than hidden.
+
+\textbf{Non-Gaussian self.} Calibrating on a mixture of two fibre
+regimes (46 km and 54 km, i.e.~a 20 \% swing in \(\eta\)) gives 0 \%
+false positives for both monitors; a 10 \% IR attack on a 50 km link
+that lands \emph{between} the two self modes is detected by Mahalanobis
+in 100 \% of blocks and by the immune set in 77 \%. Our prior
+expectation that negative selection would profit from multimodal self
+was not borne out at this separation; we report it as a negative result.
+
+\subsection{5.4 The DNA vault survives realistic synthesis and
+sequencing
+errors}\label{the-dna-vault-survives-realistic-synthesis-and-sequencing-errors}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Probability of exact recovery of a 32 kbit one-time pad (160 oligos × 180 nt) versus per-base substitution rate, for four redundancy/dropout settings, 20 trials per point.}]{figures/fig6_dna_vault.png}}
+\caption{Probability of exact recovery of a 32 kbit one-time pad (160
+oligos × 180 nt) versus per-base substitution rate, for four
+redundancy/dropout settings, 20 trials per point.}
+\end{figure}
+
+The constrained scrambler produced 160 strands with maximum homopolymer
+3 and GC content 41--59 \%, at a net density of 1.14 bit/nt after both
+codes and the index (Erlich \& Zielinski's fountain scheme reaches 1.57
+bit/nt without the same error tolerance (Erlich and Zielinski 2017)).
+With a single copy per strand and 5 \% dropout the key is recovered
+exactly up to 1.5 \% substitutions; with 3 copies and 10 \% dropout up
+to 3 \%; with 10 copies and 30 \% dropout up to 4 \%. Modern synthesis +
+Illumina sequencing error rates are well below 1 \% per base (Grass et
+al. 2015), so the vault operates with an order-of-magnitude margin.
+
+\subsection{5.5 End-to-end sessions}\label{end-to-end-sessions}
+
+Table 4. Full BioQKD sessions (\(2\times10^6\) pulses per block, immune
+monitor calibrated on 300 trusted blocks, 3 vault copies, 1 \%
+substitution, 5 \% dropout, 212-byte message).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+link
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+blocks
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+sifted bits
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+QBER
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+leak\(_{\rm EC}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(e_1^U\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+final key (bits)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+rate (bit/pulse)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+vault
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+message
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+20 km, no Eve & 50 & 689 595 & 1.55 \% & 91 888 & 2.8 \% & \textbf{229
+247} & \(2.3\times10^{-3}\) & 1056 oligos, exact & sealed \& verified \\
+50 km, no Eve & 50 & 175 975 & 1.70 \% & 26 761 & 4.9 \% & \textbf{41
+070} & \(4.1\times10^{-4}\) & 193 oligos, exact & sealed \& verified \\
+50 km, IR 20 \% stealthy & 0 & --- & --- & --- & --- & 0 & --- & innate
+abort, block 1 & --- \\
+50 km, gain-preserving PNS & 0 & --- & --- & --- & --- & 0 & --- &
+innate abort, block 1 & --- \\
+50 km, EM 30 \% & 2 & 6 474 & 1.67 \% & --- & 39.9 \% & 0 & --- &
+two-signal abort, block 4 & --- \\
+\end{longtable}
+}
+
+Cascade left zero residual errors in every session with efficiency
+\(f \approx 1.13\)--\(1.19\). The two attacks that corrupt the quantum
+statistics are rejected by the innate layer on the first block; the EM
+attack, which does not, is quarantined twice and aborted by the
+two-signal rule; note also that its decoy estimate \(e_1^U = 39.9\,\%\)
+would have driven the key length to zero even without the monitor ---
+the monitor's contribution there is \emph{diagnosis} (bit-balance
+anomaly, not channel noise) and a four-block abort instead of a
+fifty-block wasted session.
+
+\section{6. Discussion}\label{discussion}
+
+\textbf{What biology actually bought.} Each layer answers a different
+question that the proof does not. The entropy layer answers \emph{where
+do the random choices come from} with a physical mechanism whose bias is
+a smooth, measurable function of a control parameter, and whose quantum
+origin is not in doubt. The immune layer answers \emph{are we still
+inside the regime the proof assumes} without having to enumerate the
+ways one might leave it; the self-only calibration is the property that
+matters, because the attacks that have broken real systems (time shift,
+blinding, Trojan horse) were all unanticipated by the designers. The
+persistence layer answers \emph{what happens to the key for the next
+thirty years} with a medium whose failure modes (chemistry) are
+orthogonal to those of every other layer (electronics, networks).
+
+\textbf{On the Mahalanobis comparison.} We built the baseline because
+the honest question is whether the immunological machinery is needed at
+all. On Gaussian self it is not, for sensitivity: a whitened distance
+threshold does as well. What the detector representation adds is (a) an
+explicit, finite, inspectable set of ``things we would reject'' that can
+be audited, shipped to a remote node, or merged across nodes; (b) memory
+that improves after exposure (0.80 → 0.95); (c) an abort rule with a
+principled biological justification; (d) no distributional assumption
+--- the Mahalanobis threshold is a \(\chi^2\) quantile in disguise, and
+we expect the gap to reverse for heavy-tailed or strongly multimodal
+self, though our two-regime test did not reach that point. The
+high-dimensional failure of naïve negative selection, which we
+reproduced (16 \% coverage), is a warning to anyone implementing the
+textbook algorithm; the fix --- far-placed large detectors, boundary
+sampling, whitening --- is what made the layer work at all.
+
+\textbf{On monitor versus proof.} Nothing in §5.3 changes the key rate
+of a session that runs to completion: the decoy-state bounds already
+price in whatever Eve did to the single-photon error rate. The monitor's
+value is in two other quantities --- the time to abort, and the
+detection of assumption violations like EM that the bounds cannot see
+because they are not channel effects. A session that would have produced
+zero key after fifty blocks produced zero key after four, with a
+diagnosis attached.
+
+\textbf{On the radical-pair source.} The physics is standard (Hore and
+Mouritsen 2016); what is novel is the proposal to run a radical-pair
+system at its fair-coin field as a randomness source, and the
+observation that this field is geomagnetic for biologically typical
+hyperfine couplings. A laboratory realisation is a flavin--tryptophan or
+flavin--ascorbate pair in solution or in isolated cryptochrome (Maeda et
+al. 2012) under a controlled field with product-yield readout by
+transient absorption; the per-pair readout needed for a \emph{bit}
+(rather than an ensemble yield) is the hard part, and single-molecule
+magnetic-field-effect spectroscopy is the relevant frontier. We make no
+claim that this is easier than a beam-splitter QRNG --- only that it is
+a quantum source with a knob that sets its bias, which is a useful
+property for an entropy source that must be certified.
+
+\textbf{Why these three and not others.} We considered and rejected
+several biological analogies that are decorative rather than functional:
+genetic-code-inspired error correction (the genetic code's redundancy is
+not a competitive code), swarm-based routing (no routing problem in a
+point-to-point link), and photosynthetic energy-transfer analogies for
+the quantum channel (the channel is a fibre). The test we applied: does
+the biological mechanism solve a problem the proof leaves open, with a
+measurable effect? Three passed.
+
+\section{7. Limitations}\label{limitations}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{No hardware.} Every result is simulation. The per-pulse model
+  is standard but omits after-pulsing, detector dead time, timing
+  jitter, and polarisation drift.
+\item
+  \textbf{No new security proof.} The key length uses the standard
+  decoy-state finite-key structure with Chernoff bounds; the phase-error
+  rate is taken equal to the single-photon bit-error bound and the
+  bit/phase fluctuation term of (Fung et al. 2010) is not included. The
+  immune layer is not part of the security argument.
+\item
+  \textbf{The radical-pair bits are emulated.} Spin dynamics are exact,
+  but bits are Bernoulli draws with the computed \(\Phi_S\); dephasing,
+  hyperfine anisotropy, more nuclei and the recombination-rate asymmetry
+  are omitted. The source is not device-independent and no loophole
+  analysis (Herrero-Collantes and Garcia-Escartin 2017) is given.
+\item
+  \textbf{The immune monitor is not more sensitive than Mahalanobis} on
+  the self data we tested, and its detector set covers only 50 \% of the
+  non-self shell at \(2\,r_s\).
+\item
+  \textbf{The DNA channel ignores insertions and deletions}, which
+  require synchronisation codes (Press et al. 2020); primers and
+  adapters are omitted; 1.14 bit/nt is below the state of the art in
+  density.
+\item
+  \textbf{Feature set.} Twelve features from a single detector pair; a
+  real system would add timing histograms, monitor-detector counts and
+  temperature, which should only help.
+\end{enumerate}
+
+\section{8. Reproducibility}\label{reproducibility}
+
+\begin{verbatim}
+git clone https://github.com/lurongpan47/bioqkd && cd bioqkd
+python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+pytest -q                          # 10 tests
+python experiments/run_all.py      # 6–15 min → figures/, results/results.json
+\end{verbatim}
+
+All seeds are fixed; \texttt{results/results.json} contains every number
+quoted above.
+
+\section{9. Conclusion}\label{conclusion}
+
+BioQKD does not make quantum key distribution more secure in the sense
+of the proof --- nothing honest can, without changing the proof. It
+makes it more \emph{trustworthy in the places the proof does not reach}:
+a quantum coin whose bias is a dial, an immune system that learns the
+link's own normal and remembers what hurt it, and a vault made of the
+oldest storage medium on Earth. Each is implemented, each is measured,
+each has a stated limitation, and all of it is open.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+This manuscript and the accompanying code were drafted by Lucy, an
+autonomous OpenClaw agent, under the direction of and for Dr.~Lurong
+Pan, who set the problem and bears responsibility for the claims. The
+draft has not been peer-reviewed. Errors are the author's.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-BB84}
+Bennett, Charles H., and Gilles Brassard. 1984. {``Quantum Cryptography:
+Public Key Distribution and Coin Tossing.''} \emph{Proceedings of IEEE
+International Conference on Computers, Systems and Signal Processing}
+(Bangalore), 175--79.
+
+\bibitem[\citeproctext]{ref-BBCM1995}
+Bennett, Charles H., Gilles Brassard, Claude Crépeau, and Ueli M.
+Maurer. 1995. {``Generalized Privacy Amplification.''} \emph{IEEE
+Transactions on Information Theory} 41 (6): 1915--23.
+
+\bibitem[\citeproctext]{ref-Brassard2000}
+Brassard, Gilles, Norbert Lütkenhaus, Tal Mor, and Barry C. Sanders.
+2000. {``Limitations on Practical Quantum Cryptography.''}
+\emph{Physical Review Letters} 85: 1330--33.
+
+\bibitem[\citeproctext]{ref-BrassardSalvail1993}
+Brassard, Gilles, and Louis Salvail. 1994. {``Secret-Key Reconciliation
+by Public Discussion.''} \emph{Advances in Cryptology --- EUROCRYPT '93,
+LNCS} 765: 410--23.
+
+\bibitem[\citeproctext]{ref-Bretscher1970}
+Bretscher, Peter, and Melvin Cohn. 1970. {``A Theory of Self-Nonself
+Discrimination.''} \emph{Science} 169: 1042--49.
+
+\bibitem[\citeproctext]{ref-deCastro2002}
+Castro, Leandro N. de, and Fernando J. Von Zuben. 2002. {``Learning and
+Optimization Using the Clonal Selection Principle.''} \emph{IEEE
+Transactions on Evolutionary Computation} 6 (3): 239--51.
+
+\bibitem[\citeproctext]{ref-Church2012}
+Church, George M., Yuan Gao, and Sriram Kosuri. 2012. {``Next-Generation
+Digital Information Storage in {DNA}.''} \emph{Science} 337: 1628.
+
+\bibitem[\citeproctext]{ref-Engel2007}
+Engel, Gregory S., Tessa R. Calhoun, Elizabeth L. Read, et al. 2007.
+{``Evidence for Wavelike Energy Transfer Through Quantum Coherence in
+Photosynthetic Systems.''} \emph{Nature} 446: 782--86.
+
+\bibitem[\citeproctext]{ref-Erlich2017}
+Erlich, Yaniv, and Dina Zielinski. 2017. {``{DNA} Fountain Enables a
+Robust and Efficient Storage Architecture.''} \emph{Science} 355:
+950--54.
+
+\bibitem[\citeproctext]{ref-Forrest1994}
+Forrest, Stephanie, Alan S. Perelson, Lawrence Allen, and Rajesh
+Cherukuri. 1994. {``Self-Nonself Discrimination in a Computer.''}
+\emph{Proceedings of the IEEE Symposium on Research in Security and
+Privacy}, 202--12.
+
+\bibitem[\citeproctext]{ref-FungMaChau2010}
+Fung, Chi-Hang Fred, Xiongfeng Ma, and H. F. Chau. 2010. {``Practical
+Issues in Quantum-Key-Distribution Postprocessing.''} \emph{Physical
+Review A} 81: 012318.
+
+\bibitem[\citeproctext]{ref-Goldman2013}
+Goldman, Nick, Paul Bertone, Siyuan Chen, et al. 2013. {``Towards
+Practical, High-Capacity, Low-Maintenance Information Storage in
+Synthesized {DNA}.''} \emph{Nature} 494: 77--80.
+
+\bibitem[\citeproctext]{ref-GLLP}
+Gottesman, Daniel, Hoi-Kwong Lo, Norbert Lütkenhaus, and John Preskill.
+2004. {``Security of Quantum Key Distribution with Imperfect Devices.''}
+\emph{Quantum Information and Computation} 4 (5): 325--60.
+
+\bibitem[\citeproctext]{ref-Grass2015}
+Grass, Robert N., Reinhard Heckel, Michela Puddu, Daniela Paunescu, and
+Wendelin J. Stark. 2015. {``Robust Chemical Preservation of Digital
+Information on {DNA} in Silica with Error-Correcting Codes.''}
+\emph{Angewandte Chemie International Edition} 54: 2552--55.
+
+\bibitem[\citeproctext]{ref-Haberkorn1976}
+Haberkorn, R. 1976. {``Density Matrix Description of Spin-Selective
+Radical Pair Reactions.''} \emph{Molecular Physics} 32: 1491--93.
+
+\bibitem[\citeproctext]{ref-HerreroCollantes2017}
+Herrero-Collantes, Miguel, and Juan Carlos Garcia-Escartin. 2017.
+{``Quantum Random Number Generators.''} \emph{Reviews of Modern Physics}
+89: 015004.
+
+\bibitem[\citeproctext]{ref-HoreMouritsen2016}
+Hore, P. J., and Henrik Mouritsen. 2016. {``The Radical-Pair Mechanism
+of Magnetoreception.''} \emph{Annual Review of Biophysics} 45: 299--344.
+
+\bibitem[\citeproctext]{ref-Hwang2003}
+Hwang, Won-Young. 2003. {``Quantum Key Distribution with High Loss:
+Toward Global Secure Communication.''} \emph{Physical Review Letters}
+91: 057901.
+
+\bibitem[\citeproctext]{ref-JiDasgupta2004}
+Ji, Zhou, and Dipankar Dasgupta. 2004. {``Real-Valued Negative Selection
+Algorithm with Variable-Sized Detectors.''} \emph{Genetic and
+Evolutionary Computation --- GECCO 2004, LNCS 3102}, 287--98.
+
+\bibitem[\citeproctext]{ref-Lambert2013}
+Lambert, Neill, Yueh-Nan Chen, Yuan-Chung Cheng, Che-Ming Li, Guang-Yin
+Chen, and Franco Nori. 2013. {``Quantum Biology.''} \emph{Nature
+Physics} 9: 10--18.
+
+\bibitem[\citeproctext]{ref-Lim2014}
+Lim, Charles Ci Wen, Marcos Curty, Nino Walenta, Feihu Xu, and Hugo
+Zbinden. 2014. {``Concise Security Bounds for Practical Decoy-State
+Quantum Key Distribution.''} \emph{Physical Review A} 89: 022307.
+
+\bibitem[\citeproctext]{ref-LoMaChen2005}
+Lo, Hoi-Kwong, Xiongfeng Ma, and Kai Chen. 2005. {``Decoy State Quantum
+Key Distribution.''} \emph{Physical Review Letters} 94: 230504.
+
+\bibitem[\citeproctext]{ref-Lydersen2010}
+Lydersen, Lars, Carlos Wiechers, Christoffer Wittmann, Dominique Elser,
+Johannes Skaar, and Vadim Makarov. 2010. {``Hacking Commercial Quantum
+Cryptography Systems by Tailored Bright Illumination.''} \emph{Nature
+Photonics} 4: 686--89.
+
+\bibitem[\citeproctext]{ref-Ma2005}
+Ma, Xiongfeng, Bing Qi, Yi Zhao, and Hoi-Kwong Lo. 2005. {``Practical
+Decoy State for Quantum Key Distribution.''} \emph{Physical Review A}
+72: 012326.
+
+\bibitem[\citeproctext]{ref-Maeda2012}
+Maeda, Kiminori, Alexander J. Robinson, Kevin B. Henbest, et al. 2012.
+{``Magnetically Sensitive Light-Induced Reactions in Cryptochrome Are
+Consistent with Its Proposed Role as a Magnetoreceptor.''}
+\emph{Proceedings of the National Academy of Sciences} 109: 4774--79.
+
+\bibitem[\citeproctext]{ref-Press2020}
+Press, William H., John A. Hawkins, Stephen K. Jones, Jeffrey M. Schaub,
+and Ilya J. Finkelstein. 2020. {``{HEDGES} Error-Correcting Code for
+{DNA} Storage Corrects Indels and Allows Sequence Constraints.''}
+\emph{Proceedings of the National Academy of Sciences} 117: 18489--96.
+
+\bibitem[\citeproctext]{ref-Qi2007}
+Qi, Bing, Chi-Hang Fred Fung, Hoi-Kwong Lo, and Xiongfeng Ma. 2007.
+{``Time-Shift Attack in Practical Quantum Cryptosystems.''}
+\emph{Quantum Information and Computation} 7: 73--82.
+
+\bibitem[\citeproctext]{ref-ReedSolomon1960}
+Reed, Irving S., and Gustave Solomon. 1960. {``Polynomial Codes over
+Certain Finite Fields.''} \emph{Journal of the Society for Industrial
+and Applied Mathematics} 8: 300--304.
+
+\bibitem[\citeproctext]{ref-Renner2005}
+Renner, Renato. 2005. {``Security of Quantum Key Distribution.''} PhD
+thesis, ETH Zurich.
+
+\bibitem[\citeproctext]{ref-Ritz2000}
+Ritz, Thorsten, Salih Adem, and Klaus Schulten. 2000. {``A Model for
+Photoreceptor-Based Magnetoreception in Birds.''} \emph{Biophysical
+Journal} 78: 707--18.
+
+\bibitem[\citeproctext]{ref-Scarani2009}
+Scarani, Valerio, Helle Bechmann-Pasquinucci, Nicolas J. Cerf, Miloslav
+Dušek, Norbert Lütkenhaus, and Momtchil Peev. 2009. {``The Security of
+Practical Quantum Key Distribution.''} \emph{Reviews of Modern Physics}
+81: 1301--50.
+
+\bibitem[\citeproctext]{ref-Schulten1978}
+Schulten, Klaus, Charles E. Swenberg, and Albert Weller. 1978. {``A
+Biomagnetic Sensory Mechanism Based on Magnetic Field Modulated Coherent
+Electron Spin Motion.''} \emph{Zeitschrift f{ü}r Physikalische Chemie}
+111: 1--5.
+
+\bibitem[\citeproctext]{ref-Shannon1949}
+Shannon, Claude E. 1949. {``Communication Theory of Secrecy Systems.''}
+\emph{Bell System Technical Journal} 28: 656--715.
+
+\bibitem[\citeproctext]{ref-Stibor2005}
+Stibor, Thomas, Jon Timmis, and Claudia Eckert. 2005. {``A Comparative
+Study of Real-Valued Negative Selection to Statistical Anomaly Detection
+Techniques.''} \emph{Artificial Immune Systems, ICARIS 2005, LNCS} 3627:
+262--75.
+
+\bibitem[\citeproctext]{ref-Timmel1998}
+Timmel, C. R., U. Till, B. Brocklehurst, K. A. McLauchlan, and P. J.
+Hore. 1998. {``Effects of Weak Magnetic Fields on Free Radical
+Recombination Reactions.''} \emph{Molecular Physics} 95: 71--89.
+
+\bibitem[\citeproctext]{ref-Tomamichel2012}
+Tomamichel, Marco, Charles Ci Wen Lim, Nicolas Gisin, and Renato Renner.
+2012. {``Tight Finite-Key Analysis for Quantum Cryptography.''}
+\emph{Nature Communications} 3: 634.
+
+\bibitem[\citeproctext]{ref-WegmanCarter1981}
+Wegman, Mark N., and J. Lawrence Carter. 1981. {``New Hash Functions and
+Their Use in Authentication and Set Equality.''} \emph{Journal of
+Computer and System Sciences} 22: 265--79.
+
+\bibitem[\citeproctext]{ref-Xu2020}
+Xu, Feihu, Xiongfeng Ma, Qiang Zhang, Hoi-Kwong Lo, and Jian-Wei Pan.
+2020. {``Secure Quantum Key Distribution with Realistic Devices.''}
+\emph{Reviews of Modern Physics} 92: 025002.
+
+\bibitem[\citeproctext]{ref-Zhang2017}
+Zhang, Zhen, Qi Zhao, Mohsen Razavi, and Xiongfeng Ma. 2017. {``Improved
+Key-Rate Bounds for Practical Decoy-State Quantum-Key-Distribution
+Systems.''} \emph{Physical Review A} 95: 012333.
+
+\bibitem[\citeproctext]{ref-Zhao2008}
+Zhao, Yi, Chi-Hang Fred Fung, Bing Qi, Christine Chen, and Hoi-Kwong Lo.
+2008. {``Quantum Hacking: Experimental Demonstration of Time-Shift
+Attack Against Practical Quantum-Key-Distribution Systems.''}
+\emph{Physical Review A} 78: 042333.
+
+\end{CSLReferences}
+
+\end{document}
